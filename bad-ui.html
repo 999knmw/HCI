@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>شطيرة الكتب | مكتبة بنغازي</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #FFFFFF; color: #000000; }
+    body { font-family: Tahoma, sans-serif; font-size: 15px; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .header { min-height: 108px; display: flex; align-items: center; gap: 16px; padding: 20px 26px; background: #E0E0E0; border-bottom: 1px solid #CCCCCC; font-family: Arial, sans-serif; }
+    .header.browse-mode { min-height: 54px; padding: 5px 14px; }
+    .header.detail-mode { min-height: 82px; padding: 11px 38px; }
+    .logo { width: 58px; height: 48px; flex: none; }
+    .brand { color: #1E4A7A; min-width: 190px; font-size: 25px; font-weight: bold; text-align: center; }
+    .brand small { display: block; color: #777777; font-size: 11px; font-weight: normal; margin-top: 8px; }
+    .nav { display: flex; align-items: center; justify-content: center; gap: 5px; flex: 1; font-size: 13px; }
+    .nav a { padding: 6px 9px; color: #777777; border-left: 1px solid #CCCCCC; }
+    .nav a:nth-child(2) { color: #1E4A7A; }
+    .nav a:nth-child(3) { color: #6B4F3A; }
+    .nav a:nth-child(4) { color: #3E6B48; }
+    .nav .unlabeled { font-size: 19px; color: #777777; border: 0; }
+    .tools { display: flex; gap: 7px; align-items: center; }
+    .search { width: 150px; height: 31px; border: 1px solid #AAAAAA; background: #FFFFFF; }
+    .cart { border: 1px solid #AAAAAA; background: #FFFFFF; padding: 6px 10px; color: #000000; }
+    .page { display: none; padding: 48px 24px 30px; min-height: 650px; }
+    .page.active { display: block; }
+    .page h1 { font-family: Arial, sans-serif; font-size: 29px; margin: 0 0 21px; color: #1E4A7A; }
+    .page h2 { font-size: 18px; color: #6B4F3A; }
+    .hero { min-height: 255px; padding: 48px 17px 19px; border: 1px solid #CCCCCC; background: #F5F5F5; text-align: right; }
+    .hero h1 { font-size: 30px; color: #000000; }
+    .hero p { font-family: "Times New Roman", serif; color: #777777; font-size: 18px; max-width: 600px; }
+    .button { border: 1px solid #6B4F3A; background: #6B4F3A; color: #FFFFFF; min-height: 34px; padding: 7px 12px; }
+    .button.blue { background: #1E4A7A; border-color: #1E4A7A; }
+    .button.green { background: #3E6B48; border-color: #3E6B48; }
+    .section-title { margin: 44px 0 7px; padding: 4px; border-bottom: 1px solid #CCCCCC; color: #6B4F3A; }
+    .book-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 27px 11px; align-items: start; }
+    .book-card { min-width: 0; display: flex; flex-direction: column; padding: 15px 9px 8px; background: #FFFFFF; border: 1px solid #CCCCCC; border-radius: 0; }
+    .book-card:nth-child(2) { border-radius: 8px; padding-top: 3px; }
+    .book-card:nth-child(3) { border-radius: 20px; background: #F5F5F5; }
+    .book-card:nth-child(4) { border-radius: 8px 0 8px 0; padding-bottom: 32px; }
+    .book-card:nth-child(5) { border-radius: 0 20px 0 20px; }
+    .book-cover { height: 178px; display: flex; align-items: center; justify-content: center; padding: 12px; background: #E0E0E0; border: 1px solid #CCCCCC; text-align: center; font-family: Arial, sans-serif; font-size: 20px; }
+    .book-title { font-family: Tahoma, sans-serif; font-size: 21px; line-height: 1.8; margin: 12px 0 4px; font-weight: bold; }
+    .book-card:nth-child(2) .book-title { font-size: 14px; }
+    .book-card:nth-child(5) .book-title { font-size: 26px; }
+    .author { color: #777777; font-family: "Times New Roman", serif; min-height: 18px; }
+    .card-footer { margin-top: 5px; }
+    .price { color: #000000; font-family: Courier, monospace; font-weight: bold; }
+    .book-card:nth-child(even) .price { color: #B22222; }
+    .card-button { margin-top: 13px; max-width: 100%; padding: 5px 8px; font-size: 13px; }
+    .book-card:nth-child(2) .card-button { width: 65px; }
+    .book-card:nth-child(3) .card-button { width: 168px; }
+    .book-card:nth-child(4) .card-button { width: 92px; }
+    .book-card:nth-child(6) .card-button { font-size: 11px; }
+    .service-row { display: flex; gap: 4px; margin: 4px 0 59px; }
+    .service { width: 33%; min-height: 115px; padding: 22px 6px 5px; border: 1px solid #CCCCCC; background: #FFFFFF; }
+    .service:nth-child(2) { margin-top: 25px; padding: 4px; }
+    .service:nth-child(3) { margin-top: -8px; padding: 40px 15px; }
+    .browse-page { padding: 6px 24px 70px; }
+    .browse-page h1 { font-size: 18px; margin-bottom: 9px; }
+    .filters { float: right; width: 210px; min-height: 310px; margin-left: 18px; padding: 18px 9px; border: 1px solid #CCCCCC; background: #FFFFFF; }
+    .filters h2 { font-size: 14px; margin: 0 0 15px; }
+    .filter-search { width: 100%; height: 32px; border: 1px solid #AAAAAA; margin-bottom: 14px; }
+    .filter-option { display: block; margin: 12px 0; color: #777777; }
+    .filter-option input { accent-color: #1E4A7A; }
+    .browse-grid { margin-right: 228px; grid-template-columns: repeat(3, 1fr); gap: 8px 24px; }
+    .browse-grid .book-card:nth-child(3) { background: #F5F5F5; }
+    .browse-grid .book-card:nth-child(odd) { transform: translateY(12px); }
+    .detail-page { padding: 35px 60px; }
+    .detail { display: flex; gap: 65px; align-items: flex-start; }
+    .detail-cover { width: 270px; height: 360px; background: #E0E0E0; border: 1px solid #CCCCCC; display: grid; place-items: center; text-align: center; font-family: "Times New Roman", serif; font-size: 24px; }
+    .detail-info { max-width: 560px; text-align: right; }
+    .detail-info h1 { visibility: hidden; height: 12px; margin: 0; }
+    .detail-info p { font-family: "Times New Roman", serif; font-size: 18px; }
+    .category { color: #777777; font-size: 12px; border: 1px solid #CCCCCC; padding: 5px 8px; }
+    .detail-price { color: #B22222; font-size: 22px; font-weight: bold; }
+    .exchange-page { padding: 55px 9px 22px; }
+    .exchange-layout { display: flex; gap: 12px; }
+    .exchange-info { width: 57%; min-height: 335px; padding: 43px 5px 8px; background: #F5F5F5; border: 1px solid #CCCCCC; text-align: left; font-family: "Times New Roman", serif; }
+    .exchange-form { width: 43%; min-height: 400px; padding: 4px 35px 48px 3px; background: #FFFFFF; border: 1px solid #CCCCCC; }
+    .exchange-form input, .exchange-form select, .exchange-form textarea { display: block; width: 100%; margin: 19px 0; padding: 9px; border: 1px solid #AAAAAA; }
+    .exchange-form textarea { height: 92px; }
+    .free-page { padding: 48px 8px 18px; }
+    .free-grid { grid-template-columns: repeat(3, 1fr); gap: 7px 45px; }
+    .free-card { border-radius: 20px; padding: 6px 27px 39px; }
+    .free-badge { display: inline-block; margin: 7px 0; padding: 3px 8px; color: #3E6B48; border: 1px solid #3E6B48; }
+    .free-card:nth-child(2) .free-badge { color: #6B4F3A; border-color: #6B4F3A; }
+    .about-page { padding: 28px 51px 50px; }
+    .about { display: grid; grid-template-columns: 2fr 1fr; gap: 46px; }
+    .about-story { text-align: left; padding: 4px 12px 54px; border-left: 5px solid #6B4F3A; font-family: "Times New Roman", serif; }
+    .about-contact { text-align: right; padding: 45px 4px 8px; border: 1px solid #CCCCCC; }
+    .special { position: fixed; z-index: 4; right: 18px; bottom: 10px; width: 225px; padding: 12px; border: 1px solid #AAAAAA; background: #E0E0E0; color: #6B4F3A; box-shadow: 0 1px 3px #CCCCCC; }
+    .loading { position: fixed; z-index: 8; top: 0; left: 0; right: 0; height: 42px; padding: 12px 18px; background: #E0E0E0; color: #777777; font-size: 12px; }
+    .loading button { float: left; width: 16px; height: 16px; border: 1px solid #BBBBBB; background: #E0E0E0; color: #777777; font-size: 10px; line-height: 10px; padding: 0; }
+    footer { display: none; padding: 24px 30px; min-height: 100px; background: #E0E0E0; border-top: 1px solid #CCCCCC; color: #777777; font-family: Arial, sans-serif; }
+    footer.visible { display: block; }
+    @media (max-width: 800px) {
+      .header { min-height: 65px; padding: 4px; gap: 4px; }
+      .brand { min-width: 110px; font-size: 15px; }
+      .brand small { display: none; }
+      .nav { gap: 0; }
+      .nav a { padding: 3px; font-size: 9px; }
+      .tools { display: none; }
+      .book-grid, .browse-grid, .free-grid { grid-template-columns: repeat(2, 1fr); }
+      .browse-grid { margin-right: 0; }
+      .filters { float: none; width: 100%; min-height: 0; margin: 0 0 12px; }
+      .exchange-layout, .detail, .about { display: block; }
+      .exchange-info, .exchange-form { width: 100%; }
+      .detail-cover { margin: 15px auto; }
+      .detail-info { max-width: none; }
+      .service-row { display: block; }
+      .service { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="loading" id="loading">Loading... <button id="closeLoading">x</button></div>
+  <header class="header" id="header">
+    <svg class="logo" viewBox="0 0 80 60" aria-label="شعار المكتبة"><circle cx="40" cy="30" r="26" fill="none" stroke="#777777" stroke-width="3"/><rect x="11" y="15" width="38" height="12" fill="#1E4A7A" transform="rotate(-9 11 15)"/><rect x="39" y="34" width="36" height="11" fill="#6B4F3A" transform="rotate(12 39 34)"/></svg>
+    <div class="brand">شطيرة الكتب<small>قراءة ومعرفة في بنغازي</small></div>
+    <nav class="nav"><a href="#home" data-page="home">الرئيسية</a><a href="#browse" data-page="browse">تصفح الكتب</a><a href="#exchange" data-page="exchange">تبديل الكتب</a><a href="#free" data-page="free">الكتب المجانية</a><a class="unlabeled" href="#detail" data-page="detail">⌁</a><a href="#home" data-page="home">المزيد</a></nav>
+    <div class="tools"><input class="search" placeholder="Search..."><button class="cart">السلة 0</button></div>
+  </header>
+  <div class="special">عرض خاص: كتب مختارة بأسعار مميزة</div>
+  <main>
+    <section class="page active" id="home"><div class="hero"><h1>شطيرة الكتب في بنغازي</h1><p>مكتبة محلية للكتب والقراءة، في الحدايق، شارع النفق، فوق متجر يو إس دي.</p><button class="button">أضف إلى السلة</button> <button class="button blue">تصفح الكتب</button></div><h2 class="section-title">كتب مقترحة</h2><div class="book-grid" id="homeBooks"></div><h2 class="section-title">بعض الخدمات</h2><div class="service-row"><div class="service"><h3>تبديل الكتب</h3><p>بدّل كتابك القديم بعنوان آخر.</p></div><div class="service"><h3>الكتب المجانية</h3><p>ركن مجاني للقراء.</p></div><div class="service"><h3>النشر والتوزيع</h3><p>نساعد في نشر الكتب المحلية.</p></div></div></section>
+    <section class="page browse-page" id="browse"><h1>استعرض الكتب</h1><aside class="filters"><h2>اختيارات البحث</h2><input class="filter-search" type="text"><label class="filter-option"><input type="radio" name="cat" value="all" checked> الكل</label><label class="filter-option"><input type="radio" name="cat" value="novels"> الروايات</label><label class="filter-option"><input type="radio" name="cat" value="poetry"> الشعر</label><label class="filter-option"><input type="radio" name="cat" value="history"> التاريخ</label></aside><div class="book-grid browse-grid" id="browseBooks"></div></section>
+    <section class="page detail-page" id="detail"><div class="detail"><div class="detail-cover">غلاف الكتاب<br>لا توجد صورة</div><div class="detail-info"><span class="category">رواية</span><h1>موسم الهجرة إلى الشمال</h1><p>الطيب صالح</p><p>رواية عن الذاكرة والهوية والرحلة بين الشرق والغرب.</p><div class="detail-price">18 د.ل</div><button class="button brown">اشترِ الآن</button><button class="button green">أضف</button></div></div></section>
+    <section class="page exchange-page" id="exchange"><h1>تبديل الكتب / استبدال</h1><div class="exchange-layout"><div class="exchange-info"><h2>طريقة التبديل</h2><p>اكتب المعلومات وأحضر الكتاب إلى المكتبة في الحدايق.</p><p>Error: required field missing</p></div><form class="exchange-form"><input placeholder="اسم الكتاب"><input placeholder="المؤلف"><select><option>حالة الكتاب</option><option>جيد</option><option>مقبول</option></select><textarea placeholder="ملاحظات"></textarea><button class="button green">إرسال الطلب</button></form></div></section>
+    <section class="page free-page" id="free"><h1>الكتب المجانية</h1><p>كتب مجانية وببلاش من ركن القراءة.</p><div class="book-grid free-grid" id="freeBooks"></div></section>
+    <section class="page about-page" id="about"><h1>عن المكتبة</h1><div class="about"><div class="about-story"><h2>شطيرة الكتب في بنغازي</h2><p>تأسست المكتبة على يد معاذ الحمري لتجمع بين بيع الكتب والنشر والتوزيع وخدمة المجتمع القرائي في بنغازي.</p></div><div class="about-contact"><h3>العنوان</h3><p>الحدائق، شارع النفق، فوق متجر يو إس دي.</p><h3>ساعات العمل</h3><p>السبت إلى الجمعة، 10:00 صباحاً - 9:00 مساءً.</p></div></div></section>
+  </main>
+  <footer id="footer">شطيرة الكتب — بنغازي | معلومات التواصل</footer>
+  <script>
+    const books = [
+      ["موسم الهجرة إلى الشمال", "الطيب صالح", "18 د.ل"], ["مدن الملح", "عبد الرحمن منيف", "24 د.ل"], ["ديوان المتنبي", "أبو الطيب المتنبي", "16 د.ل"], ["تاريخ ليبيا الحديث", "علي الصلابي", "28 د.ل"], ["مقدمة ابن خلدون", "عبد الرحمن ابن خلدون", "22 د.ل"], ["عالم صوفي", "جوستاين غاردر", "19 د.ل"], ["حول العالم في ثمانين يوماً", "جول فيرن", "12 د.ل"], ["جسم الإنسان", "موسوعة المعرفة", "15 د.ل"]
+    ];
+    const labels = ["أضف إلى السلة", "اشترِ الآن", "أضف", "احجز نسخة", "Add"];
+    function card(book, index, free) { return `<article class="book-card"><div class="book-cover">${book[0]}</div><h3 class="book-title">${book[0]}</h3><div class="author">${book[1]}</div>${free ? `<span class="free-badge">${index % 2 ? "ببلاش" : "مجاني"}</span>` : ""}<div class="card-footer"><span class="price">${free ? "مجاني" : book[2]}</span><br><button class="button card-button ${index % 3 === 0 ? "blue" : ""}">${free ? (index % 2 ? "أضف" : "احجز نسخة") : labels[index % labels.length]}</button></div></article>`; }
+    document.getElementById("homeBooks").innerHTML = books.map((book, index) => card(book, index, false)).join("");
+    document.getElementById("browseBooks").innerHTML = books.map((book, index) => card(book, index + 1, false)).join("");
+    document.getElementById("freeBooks").innerHTML = books.map((book, index) => card(book, index, true)).join("");
+    document.querySelectorAll("[data-page]").forEach((link) => link.addEventListener("click", (event) => { event.preventDefault(); const name = link.dataset.page; document.querySelectorAll(".page").forEach((page) => page.classList.remove("active")); document.getElementById(name).classList.add("active"); document.getElementById("header").className = `header ${name}-mode`; document.getElementById("footer").classList.toggle("visible", name === "home" || name === "about"); }));
+    document.getElementById("closeLoading").addEventListener("click", () => document.getElementById("loading").remove());
+    document.querySelectorAll("input[name=cat]").forEach((input) => input.addEventListener("change", (event) => { if (event.target.value !== "all") window.scrollTo(0, 0); }));
+    document.querySelector(".exchange-form").addEventListener("submit", (event) => { event.preventDefault(); event.currentTarget.reset(); });
+  </script>
+</body>
+</html>
